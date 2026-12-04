@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10130f">
-  <meta name="description" content="Maya Chen, FSA — actuary turning uncertainty into clear decisions.">
-  <title>Maya Chen, FSA — Actuary</title>
+  <meta name="description" content="Sarah Deppe — actuary turning uncertainty into clear decisions.">
+  <title>Sarah Deppe — Actuary</title>
   <style>
     :root {
       color-scheme: dark;
@@ -88,6 +88,9 @@
     .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 32px; gap: 30px; }
     h2 { margin: 6px 0 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; font-weight: 500; letter-spacing: -.08em; }
     .section-note { max-width: 370px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .soa-exams { padding: 20px 0 0; }
+    .soa-exams h3 { margin: 0 0 8px; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+    .soa-exams ul { margin: 0; padding-left: 18px; color: #d9dfd4; font-size: 10px; }
     .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
     .project-card { min-height: 235px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
     .project-card:hover { transform: translateY(-4px); border-color: #748557; }
@@ -135,7 +138,7 @@
 <body>
   <div class="nav-wrap">
     <nav class="nav shell" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Maya Chen home"><span class="brand-mark">MC</span><span>Maya Chen<span style="color:var(--accent)">.</span></span></a>
+      <a class="brand" href="#home" aria-label="Sarah Deppe home"><span class="brand-mark">SD</span><span>Sarah Deppe<span style="color:var(--accent)">.</span></span></a>
       <button class="menu-button" aria-expanded="false" aria-controls="nav-links">MENU <span aria-hidden="true">☰</span></button>
       <ul class="nav-links" id="nav-links">
         <li><a class="nav-link" href="#home" aria-current="page">Home</a></li>
@@ -155,10 +158,10 @@
     <div class="shell" id="home">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="availability"><span class="dot"></span> ACTUARY · FSA · NEW YORK, NY</div>
+          <div class="availability"><span class="dot"></span> ACTUARY · PROVO, UT</div>
           <h1 id="hero-title">Making uncertainty<br>work <span class="highlight">for people.</span></h1>
-          <p class="hero-lede">I’m Maya Chen, an actuary who turns complex risk into decisions people can act on. I build clear, durable models for a world that rarely follows the forecast.</p>
-          <div class="actions"><a class="button button-primary" href="mailto:hello@mayachen.com">Let’s talk <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#projects">Explore selected work <span aria-hidden="true">↓</span></a></div>
+          <p class="hero-lede">I’m Sarah Deppe, an actuary who turns complex risk into decisions people can act on. I build clear, durable models for a world that rarely follows the forecast.</p>
+          <div class="actions"><a class="button button-primary" href="mailto:hello@example.com">Let’s talk <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#projects">Explore selected work <span aria-hidden="true">↓</span></a></div>
         </div>
         <div class="visual" aria-label="Abstract actuarial chart illustration">
           <span class="orbit"></span><span class="visual-tag tag-a">RISK / SIGNAL</span><span class="visual-tag tag-b">95% CI</span>
@@ -166,27 +169,31 @@
           <div class="visual-caption">UNCERTAINTY, MADE USEFUL</div>
         </div>
       </section>
-      <div class="metrics" aria-label="Career highlights">
-        <div class="metric"><strong>12+ yrs</strong><span>pricing &amp; risk experience</span></div>
-        <div class="metric"><strong>FSA, CERA</strong><span>credentials with a human lens</span></div>
-        <div class="metric"><strong>3.2M lives</strong><span>supported by better decisions</span></div>
+      <div class="metrics" aria-label="Skills">
+        <div class="metric"><strong>Python</strong><span>Intermediate</span></div>
+        <div class="metric"><strong>R</strong><span>Intermediate</span></div>
+        <div class="metric"><strong>Excel</strong><span>Intermediate</span></div>
       </div>
+      <section class="soa-exams" aria-labelledby="soa-heading">
+        <h3 id="soa-heading">SOA Exams Passed</h3>
+        <ul><li>Financial Mathematics (FM)</li></ul>
+      </section>
     </div>
     <section class="content shell" id="projects" aria-labelledby="projects-heading">
       <div class="section-head"><div><div class="eyebrow">SELECTED WORK / 01—03</div><h2 id="projects-heading">Models with a point of view.</h2></div><p class="section-note">A few ways I’ve helped teams move from uncertainty to a more confident next step.</p></div>
       <div class="projects-grid">
-        <a class="project-card" id="longevity" href="mailto:hello@mayachen.com?subject=Longevity%20Explorer"><span class="number">01 / ASSUMPTIONS</span><h3>Longevity explorer</h3><p>An interactive scenario tool that helps pension teams understand how mortality assumptions shape long-term funding.</p><span class="card-foot"><span>RETIREMENT · 2024</span><span>↗</span></span></a>
-        <a class="project-card" id="claims" href="mailto:hello@mayachen.com?subject=Claims%20Early%20Warning"><span class="number">02 / PREDICTION</span><h3>Claims early warning</h3><p>A practical frequency model that flags emerging claims shifts early, with interpretable signals for underwriters.</p><span class="card-foot"><span>P&amp;C · 2023</span><span>↗</span></span></a>
-        <a class="project-card" id="climate" href="mailto:hello@mayachen.com?subject=Climate%20Stress%20Test"><span class="number">03 / SCENARIOS</span><h3>Climate stress test</h3><p>A transparent framework for translating climate pathways into portfolio-level risk conversations.</p><span class="card-foot"><span>ERM · 2023</span><span>↗</span></span></a>
+        <a class="project-card" id="longevity" href="mailto:hello@example.com?subject=Longevity%20Explorer"><span class="number">01 / ASSUMPTIONS</span><h3>Longevity explorer</h3><p>An interactive scenario tool that helps pension teams understand how mortality assumptions shape long-term funding.</p><span class="card-foot"><span>RETIREMENT · 2024</span><span>↗</span></span></a>
+        <a class="project-card" id="claims" href="mailto:hello@example.com?subject=Claims%20Early%20Warning"><span class="number">02 / PREDICTION</span><h3>Claims early warning</h3><p>A practical frequency model that flags emerging claims shifts early, with interpretable signals for underwriters.</p><span class="card-foot"><span>P&amp;C · 2023</span><span>↗</span></span></a>
+        <a class="project-card" id="climate" href="mailto:hello@example.com?subject=Climate%20Stress%20Test"><span class="number">03 / SCENARIOS</span><h3>Climate stress test</h3><p>A transparent framework for translating climate pathways into portfolio-level risk conversations.</p><span class="card-foot"><span>ERM · 2023</span><span>↗</span></span></a>
       </div>
     </section>
     <section class="content shell about" id="about" aria-labelledby="about-heading">
       <div><div class="eyebrow">A LITTLE ABOUT ME</div><h2 id="about-heading">Rigor, with<br>a human center.</h2></div>
-      <div class="about-copy"><p>I’m a Fellow of the Society of Actuaries and a Certified Enterprise Risk Analyst. Over the past 12 years, I’ve worked across life insurance, retirement, and enterprise risk—usually at the point where the data is complicated and the decision matters.</p><p>My favorite work makes technical ideas easier to see, test, and explain. Away from the spreadsheets, you’ll find me mentoring early-career analysts, collecting used books, or looking for the best dumplings in the city.</p><div class="skill-list"><span>Life &amp; retirement</span><span>Predictive analytics</span><span>Risk strategy</span><span>Model governance</span><span>SOA · FSA</span><span>CERA</span></div></div>
+      <div class="about-copy"><p>I’m an actuary and Certified Enterprise Risk Analyst. Over the past 12 years, I’ve worked across life insurance, retirement, and enterprise risk—usually at the point where the data is complicated and the decision matters.</p><p>My favorite work makes technical ideas easier to see, test, and explain. Away from the spreadsheets, you’ll find me mentoring early-career analysts, collecting used books, or looking for the best dumplings in the city.</p><div class="skill-list"><span>Life &amp; retirement</span><span>Predictive analytics</span><span>Risk strategy</span><span>Model governance</span><span>CERA</span></div></div>
     </section>
   </main>
   <footer>
-    <div class="footer-inner shell"><div class="footer-copy">© <span id="year">2026</span> Maya Chen, FSA · Thoughtful work, considered carefully.</div><div class="socials"><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:hello@mayachen.com">Email ↗</a></div></div>
+    <div class="footer-inner shell"><div class="footer-copy">© <span id="year">2026</span> Sarah Deppe · Thoughtful work, considered carefully.</div><div class="socials"><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:hello@example.com">Email ↗</a></div></div>
   </footer>
   <script>
     const menuButton = document.querySelector('.menu-button');
