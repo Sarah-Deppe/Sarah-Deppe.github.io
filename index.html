@@ -87,22 +87,16 @@
     section.content { padding: 100px 0; }
     .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 32px; gap: 30px; }
     h2 { margin: 6px 0 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; font-weight: 500; letter-spacing: -.08em; }
-    .section-note { max-width: 370px; color: var(--muted); font-size: 11px; line-height: 1.8; }
-    .soa-exams { padding: 20px 0 0; }
+        .soa-exams { padding: 20px 0 0; }
     .soa-exams h3 { margin: 0 0 8px; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
     .soa-exams ul { margin: 0; padding-left: 18px; color: #d9dfd4; font-size: 10px; }
-    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 15px; }
     .project-card { min-height: 235px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
     .project-card:hover { transform: translateY(-4px); border-color: #748557; }
     .project-card .number { color: var(--accent); font-size: 10px; }
     .project-card h3 { font-size: 17px; letter-spacing: -.07em; font-weight: 500; margin: 21px 0 8px; }
     .project-card p { font-size: 10px; color: var(--muted); line-height: 1.8; margin: 0; }
     .project-card .card-foot { margin-top: auto; padding-top: 20px; color: #d7dfce; display: flex; justify-content: space-between; font-size: 9px; }
-    .about { display: grid; grid-template-columns: .7fr 1.3fr; gap: 70px; border-top: 1px solid var(--line); }
-    .about-copy { max-width: 660px; }
-    .about-copy p { margin: 0 0 16px; color: #b2b9ae; font-size: 12px; line-height: 2; }
-    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-    .skill-list span { color: #c6cdbf; border: 1px solid var(--line); padding: 6px 10px; border-radius: 4px; font-size: 9px; }
     footer { border-top: 1px solid var(--line); padding: 32px 0; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .footer-copy { color: var(--muted); font-size: 10px; }
@@ -126,10 +120,9 @@
       .metric, .metric:first-child { border: 0; padding: 0; display: flex; align-items: baseline; gap: 13px; }
       .metric strong { min-width: 80px; }
       section.content { padding: 74px 0; }
-      .section-head { display: block; }.section-note { margin-top: 12px; }
+      .section-head { display: block; }
       .projects-grid { grid-template-columns: 1fr; }
       .project-card { min-height: 190px; }
-      .about { grid-template-columns: 1fr; gap: 24px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
@@ -145,12 +138,10 @@
         <li class="projects" id="projects-menu">
           <button class="projects-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="project-dropdown">Projects <span class="chevron" aria-hidden="true">▾</span></button>
           <div class="dropdown" id="project-dropdown" role="menu">
-            <a href="#longevity" role="menuitem">Longevity explorer <small>Mortality assumptions · 2024</small></a>
-            <a href="#claims" role="menuitem">Claims early warning <small>Predictive modeling · 2023</small></a>
-            <a href="#climate" role="menuitem">Climate stress test <small>Scenario analysis · 2023</small></a>
+            <a href="national-park-trail-analysis.html" role="menuitem">National park hike analysis <small>Trail ratings · R · Project 6</small></a>
+            <a href="adult-gpa-analysis.pdf" role="menuitem">Adult GPA study <small>Factors affecting GPA · PDF</small></a>
           </div>
         </li>
-        <li><a class="nav-link" href="#about">About</a></li>
       </ul>
     </nav>
   </div>
@@ -180,20 +171,15 @@
       </section>
     </div>
     <section class="content shell" id="projects" aria-labelledby="projects-heading">
-      <div class="section-head"><div><div class="eyebrow">SELECTED WORK / 01—03</div><h2 id="projects-heading">Models with a point of view.</h2></div><p class="section-note">A few ways I’ve helped teams move from uncertainty to a more confident next step.</p></div>
+      <div class="section-head"><div><div class="eyebrow">SELECTED WORK / 01—02</div><h2 id="projects-heading">Models with a point of view.</h2></div></div>
       <div class="projects-grid">
-        <a class="project-card" id="longevity" href="mailto:hello@example.com?subject=Longevity%20Explorer"><span class="number">01 / ASSUMPTIONS</span><h3>Longevity explorer</h3><p>An interactive scenario tool that helps pension teams understand how mortality assumptions shape long-term funding.</p><span class="card-foot"><span>RETIREMENT · 2024</span><span>↗</span></span></a>
-        <a class="project-card" id="claims" href="mailto:hello@example.com?subject=Claims%20Early%20Warning"><span class="number">02 / PREDICTION</span><h3>Claims early warning</h3><p>A practical frequency model that flags emerging claims shifts early, with interpretable signals for underwriters.</p><span class="card-foot"><span>P&amp;C · 2023</span><span>↗</span></span></a>
-        <a class="project-card" id="climate" href="mailto:hello@example.com?subject=Climate%20Stress%20Test"><span class="number">03 / SCENARIOS</span><h3>Climate stress test</h3><p>A transparent framework for translating climate pathways into portfolio-level risk conversations.</p><span class="card-foot"><span>ERM · 2023</span><span>↗</span></span></a>
+        <a class="project-card" id="hiking-analysis" href="national-park-trail-analysis.html"><span class="number">01 / R ANALYSIS</span><h3>National park hike analysis</h3><p>An ANCOVA analysis of 2,764 reviewed trails explores how trail features relate to ratings and ranks U.S. national parks.</p><span class="card-foot"><span>COURSE PROJECT · R</span><span>↗</span></span></a>
+        <a class="project-card" id="adult-gpa-analysis" href="adult-gpa-analysis.pdf"><span class="number">02 / GROUP PROJECT</span><h3>Factors affecting adult GPA</h3><p>A group study of how gender, depression, age, study satisfaction, and academic pressure relate to cumulative GPA.</p><span class="card-foot"><span>STAT 5100 · 2025</span><span>↗</span></span></a>
       </div>
-    </section>
-    <section class="content shell about" id="about" aria-labelledby="about-heading">
-      <div><div class="eyebrow">A LITTLE ABOUT ME</div><h2 id="about-heading">Rigor, with<br>a human center.</h2></div>
-      <div class="about-copy"><p>I’m an actuary and Certified Enterprise Risk Analyst. Over the past 12 years, I’ve worked across life insurance, retirement, and enterprise risk—usually at the point where the data is complicated and the decision matters.</p><p>My favorite work makes technical ideas easier to see, test, and explain. Away from the spreadsheets, you’ll find me mentoring early-career analysts, collecting used books, or looking for the best dumplings in the city.</p><div class="skill-list"><span>Life &amp; retirement</span><span>Predictive analytics</span><span>Risk strategy</span><span>Model governance</span><span>CERA</span></div></div>
     </section>
   </main>
   <footer>
-    <div class="footer-inner shell"><div class="footer-copy">© <span id="year">2026</span> Sarah Deppe · Thoughtful work, considered carefully.</div><div class="socials"><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:hello@example.com">Email ↗</a></div></div>
+    <div class="footer-inner shell"><div class="footer-copy">© <span id="year">2026</span> Sarah Deppe · Thoughtful work, considered carefully.</div><div class="socials"><a href="https://www.linkedin.com/in/sarah-deppe-350047354/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:hello@example.com">Email ↗</a></div></div>
   </footer>
   <script>
     const menuButton = document.querySelector('.menu-button');
