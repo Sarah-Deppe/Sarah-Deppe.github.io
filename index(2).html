@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10130f">
+  <meta name="description" content="Sarah Deppe — actuary turning uncertainty into clear decisions.">
+  <title>Sarah Deppe — Actuary</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10130f;
+      --panel: #171b16;
+      --panel-2: #1d231c;
+      --text: #eceee8;
+      --muted: #a1a99d;
+      --line: #31392f;
+      --accent: #c4ee73;
+      --accent-ink: #1a2410;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.7 var(--sans);
+      letter-spacing: -.035em;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .shell { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 10;
+      background: rgb(16 19 15 / 92%); backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgb(255 255 255 / 7%);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; letter-spacing: -.06em; }
+    .brand-mark { width: 31px; height: 31px; border: 1px solid #72864e; border-radius: 50%; display: grid; place-items: center; color: var(--accent); font-size: 12px; }
+    .nav-links { display: flex; align-items: center; gap: 7px; list-style: none; margin: 0; padding: 0; }
+    .nav-links > li { position: relative; }
+    .nav-link, .projects-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px; color: var(--muted); border-radius: 6px; font: inherit; font-size: 12px; letter-spacing: 0; transition: color .2s, background .2s; }
+    .nav-link:hover, .projects-toggle:hover, .nav-link[aria-current="page"] { color: var(--text); background: #ffffff09; }
+    .projects-toggle { background: transparent; border: 0; cursor: pointer; }
+    .chevron { font-size: 10px; transition: transform .2s; }
+    .projects[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .dropdown { position: absolute; top: calc(100% + 12px); left: 0; min-width: 250px; padding: 8px; background: #1b201a; border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 18px 48px #0008; opacity: 0; visibility: hidden; transform: translateY(7px); transition: .18s ease; }
+    .projects:hover .dropdown, .projects:focus-within .dropdown, .projects.open .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown a { display: block; padding: 10px 12px; border-radius: 5px; font-size: 12px; color: var(--text); }
+    .dropdown a:hover, .dropdown a:focus-visible { background: #ffffff0c; }
+    .dropdown small { display: block; color: var(--muted); font-size: 10px; margin-top: 1px; }
+    .menu-button { display: none; color: var(--text); background: transparent; border: 1px solid var(--line); padding: 8px 11px; border-radius: 5px; font: inherit; font-size: 11px; cursor: pointer; }
+    .eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .hero { min-height: 665px; padding: 110px 0 92px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; }
+    .hero-copy { max-width: 690px; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; margin-bottom: 25px; }
+    .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px #c4ee7380; }
+    h1 { max-width: 700px; margin: 0; font-size: clamp(42px, 6.7vw, 76px); line-height: 1.1; letter-spacing: -.095em; font-weight: 500; }
+    h1 .highlight { color: var(--accent); }
+    .hero-lede { max-width: 590px; color: #b2b9ae; font-size: 15px; line-height: 1.9; margin: 26px 0 0; letter-spacing: -.045em; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 5px; font-size: 11px; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .button-secondary { border: 1px solid var(--line); color: var(--text); }
+    .button-secondary:hover { background: #ffffff09; }
+    .visual { position: relative; justify-self: end; width: min(100%, 390px); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at center, #263020 0, #161b15 50%, #10130f 72%); }
+    .visual:before, .visual:after { content: ""; position: absolute; inset: 11%; border: 1px solid #c4ee7322; border-radius: 50%; }
+    .visual:after { inset: 23%; border-style: dashed; }
+    .orbit { position: absolute; width: 9px; height: 9px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 18px var(--accent); top: 20%; right: 19%; }
+    .chart { width: 58%; height: 42%; z-index: 1; }
+    .chart svg { width: 100%; height: 100%; overflow: visible; }
+    .chart path { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .chart .grid { stroke: #54604b; stroke-width: 1; opacity: .45; }
+    .visual-caption { position: absolute; bottom: 10%; color: var(--muted); font-size: 9px; letter-spacing: .05em; }
+    .visual-tag { position: absolute; padding: 7px 10px; background: #171d15; border: 1px solid var(--line); border-radius: 4px; font-size: 9px; color: #c4cdbd; }
+    .tag-a { top: 17%; left: 0; }.tag-b { bottom: 21%; right: -3%; }
+    .metrics { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .metric { padding: 0 25px; border-right: 1px solid var(--line); }
+    .metric:first-child { padding-left: 0; }.metric:last-child { border: 0; }
+    .metric strong { display: block; font-size: 21px; font-weight: 500; color: var(--text); letter-spacing: -.08em; }
+    .metric span { display: block; color: var(--muted); font-size: 10px; margin-top: 1px; }
+    section.content { padding: 100px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 32px; gap: 30px; }
+    h2 { margin: 6px 0 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; font-weight: 500; letter-spacing: -.08em; }
+        .soa-exams { padding: 20px 0 0; }
+    .soa-exams h3 { margin: 0 0 8px; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+    .soa-exams ul { margin: 0; padding-left: 18px; color: #d9dfd4; font-size: 10px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 15px; }
+    .project-card { min-height: 235px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+    .project-card:hover { transform: translateY(-4px); border-color: #748557; }
+    .project-card .number { color: var(--accent); font-size: 10px; }
+    .project-card h3 { font-size: 17px; letter-spacing: -.07em; font-weight: 500; margin: 21px 0 8px; }
+    .project-card p { font-size: 10px; color: var(--muted); line-height: 1.8; margin: 0; }
+    .project-card .card-foot { margin-top: auto; padding-top: 20px; color: #d7dfce; display: flex; justify-content: space-between; font-size: 9px; }
+    footer { border-top: 1px solid var(--line); padding: 32px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-copy { color: var(--muted); font-size: 10px; }
+    .socials { display: flex; gap: 21px; }
+    .socials a { color: #d9dfd4; font-size: 10px; }
+    .socials a:hover { color: var(--accent); }
+    @media (max-width: 760px) {
+      .shell { width: min(var(--max), calc(100% - 38px)); }
+      .nav { min-height: 68px; }
+      .menu-button { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 12px 19px 18px; background: #141813; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 3px; }
+      .nav-links.open { display: flex; }
+      .nav-links > li { width: 100%; }
+      .nav-link, .projects-toggle { width: 100%; justify-content: space-between; padding: 12px; }
+      .dropdown { position: static; display: none; min-width: 0; margin: 3px 0 4px; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+      .projects:hover .dropdown, .projects:focus-within .dropdown, .projects.open .dropdown { display: block; }
+      .hero { min-height: 0; padding: 82px 0 68px; grid-template-columns: 1fr; gap: 54px; }
+      .hero-copy { order: 1; }.visual { order: 2; justify-self: center; width: min(78vw, 330px); }
+      h1 { font-size: clamp(42px, 12vw, 66px); }
+      .metrics { grid-template-columns: 1fr; gap: 15px; padding: 21px 0; }
+      .metric, .metric:first-child { border: 0; padding: 0; display: flex; align-items: baseline; gap: 13px; }
+      .metric strong { min-width: 80px; }
+      section.content { padding: 74px 0; }
+      .section-head { display: block; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 190px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Sarah Deppe home"><span class="brand-mark">SD</span><span>Sarah Deppe<span style="color:var(--accent)">.</span></span></a>
+      <button class="menu-button" aria-expanded="false" aria-controls="nav-links">MENU <span aria-hidden="true">☰</span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link" href="#home" aria-current="page">Home</a></li>
+        <li class="projects" id="projects-menu">
+          <button class="projects-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="project-dropdown">Projects <span class="chevron" aria-hidden="true">▾</span></button>
+          <div class="dropdown" id="project-dropdown" role="menu">
+            <a href="national-park-trail-analysis.html" role="menuitem">National park hike analysis <small>Trail ratings · R · Project 6</small></a>
+            <a href="adult-gpa-analysis.pdf" role="menuitem">Adult GPA study <small>Factors affecting GPA · PDF</small></a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <main>
+    <div class="shell" id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="availability"><span class="dot"></span> ACTUARY · PROVO, UT</div>
+          <h1 id="hero-title">Making uncertainty<br>work <span class="highlight">for people.</span></h1>
+          <p class="hero-lede">I’m Sarah Deppe, an actuary who turns complex risk into decisions people can act on. I build clear, durable models for a world that rarely follows the forecast.</p>
+          <div class="actions"><a class="button button-primary" href="mailto:hello@example.com">Let’s talk <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#projects">Explore selected work <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="visual" aria-label="Abstract actuarial chart illustration">
+          <span class="orbit"></span><span class="visual-tag tag-a">RISK / SIGNAL</span><span class="visual-tag tag-b">95% CI</span>
+          <div class="chart"><svg viewBox="0 0 220 150" role="img" aria-label="Rising projection line"><path class="grid" d="M0 25H220M0 65H220M0 105H220M40 0V150M100 0V150M160 0V150"/><path d="M2 128 C28 120 31 94 54 102 S82 119 103 83 S137 91 153 56 S181 50 218 13"/><path d="M2 140 C31 132 38 112 58 119 S91 131 111 99 S141 109 164 73 S190 65 218 34" style="opacity:.25"/><circle cx="218" cy="13" r="4" fill="#c4ee73"/></svg></div>
+          <div class="visual-caption">UNCERTAINTY, MADE USEFUL</div>
+        </div>
+      </section>
+      <div class="metrics" aria-label="Skills">
+        <div class="metric"><strong>Python</strong><span>Intermediate</span></div>
+        <div class="metric"><strong>R</strong><span>Intermediate</span></div>
+        <div class="metric"><strong>Excel</strong><span>Intermediate</span></div>
+      </div>
+      <section class="soa-exams" aria-labelledby="soa-heading">
+        <h3 id="soa-heading">SOA Exams Passed</h3>
+        <ul><li>Financial Mathematics (FM)</li></ul>
+      </section>
+    </div>
+    <section class="content shell" id="projects" aria-labelledby="projects-heading">
+      <div class="section-head"><div><div class="eyebrow">SELECTED WORK / 01—02</div><h2 id="projects-heading">Models with a point of view.</h2></div></div>
+      <div class="projects-grid">
+        <a class="project-card" id="hiking-analysis" href="national-park-trail-analysis.html"><span class="number">01 / R ANALYSIS</span><h3>National park hike analysis</h3><p>An ANCOVA analysis of 2,764 reviewed trails explores how trail features relate to ratings and ranks U.S. national parks.</p><span class="card-foot"><span>COURSE PROJECT · R</span><span>↗</span></span></a>
+        <a class="project-card" id="adult-gpa-analysis" href="adult-gpa-analysis.pdf"><span class="number">02 / GROUP PROJECT</span><h3>Factors affecting adult GPA</h3><p>A group study of how gender, depression, age, study satisfaction, and academic pressure relate to cumulative GPA.</p><span class="card-foot"><span>STAT 5100 · 2025</span><span>↗</span></span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner shell"><div class="footer-copy">© <span id="year">2026</span> Sarah Deppe · Thoughtful work, considered carefully.</div><div class="socials"><a href="https://www.linkedin.com/in/sarah-deppe-350047354/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:hello@example.com">Email ↗</a></div></div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const navLinks = document.querySelector('.nav-links');
+    const projects = document.querySelector('.projects');
+    const projectToggle = document.querySelector('.projects-toggle');
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      navLinks.classList.toggle('open', open);
+    });
+    projectToggle.addEventListener('click', () => {
+      const open = projectToggle.getAttribute('aria-expanded') !== 'true';
+      projectToggle.setAttribute('aria-expanded', String(open));
+      projects.classList.toggle('open', open);
+    });
+    document.addEventListener('click', event => {
+      if (!projects.contains(event.target)) {
+        projects.classList.remove('open');
+        projectToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (!event.target.closest('.nav')) {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        projects.classList.remove('open');
+        projectToggle.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      projects.classList.remove('open'); projectToggle.setAttribute('aria-expanded', 'false');
+      navLinks.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
